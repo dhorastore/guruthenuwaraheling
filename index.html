@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ==========================================================
+       BASIC SETUP
+       ========================================================== -->
+  <meta charset="UTF-8" />
+  <!-- Makes the layout scale correctly on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gentle healing treatments with Codinator Guru Thenuwara Master. Book a session by phone or WhatsApp." />
+  <title>Codinator Guru Thenuwara Master | Healing Treatments</title>
+
+  <!-- Fonts: Gilda Display for headings, Source Sans 3 for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       1. DESIGN TOKENS
+       Change colours, fonts and sizes here and the whole site updates.
+       ========================================================== */
+    :root {
+      --paper: #FBFAF6;        /* main page background */
+      --mist: #EEF4F1;         /* soft green-grey panels */
+      --ink: #1D2B26;          /* main text colour */
+      --moss: #2F5D50;         /* primary brand colour */
+      --moss-dark: #244A40;    /* hover colour for buttons */
+      --muted: #55655F;        /* secondary text */
+      --gold: #C8891E;         /* decorative accent only */
+      --gold-text: #8A5A0F;    /* gold that is readable as text */
+      --line: #D5E0DA;         /* thin dividers */
+
+      --font-display: "Gilda Display", Georgia, "Times New Roman", serif;
+      --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+      --radius: 6px;
+      --max: 1120px;           /* maximum content width */
+      --header-h: 72px;        /* header height */
+    }
+
+    /* ==========================================================
+       2. RESET AND BASE STYLES
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;                                  /* smooth anchor scrolling */
+      scroll-padding-top: calc(var(--header-h) + 12px);         /* stops headings hiding under the header */
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--moss); text-underline-offset: 3px; }
+    a:hover { color: var(--moss-dark); }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 0.5em;
+      color: var(--ink);
+    }
+
+    p { margin: 0 0 1em; }
+
+    /* Clear keyboard focus so people can see where they are */
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* Centres content and keeps it from stretching too wide */
+    .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+    .section { padding: clamp(4rem, 9vw, 6.5rem) 0; }
+    .section--alt { background: var(--mist); }
+
+    .section__head { max-width: 640px; margin-bottom: 2.5rem; }
+    .section__head p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+
+    /* Lets keyboard users jump past the header straight to content */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      padding: 0.5rem 1rem;
+      background: var(--moss);
+      color: var(--paper);
+    }
+    .skip-link:focus { left: 8px; }
+
+    /* ==========================================================
+       3. BUTTONS
+       ========================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.5rem;
+      border: 2px solid var(--moss);
+      border-radius: var(--radius);
+      background: var(--moss);
+      color: var(--paper);
+      font: 600 1rem/1.2 var(--font-body);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn:hover { background: var(--moss-dark); border-color: var(--moss-dark); color: var(--paper); }
+
+    /* Outline version of the button */
+    .btn--ghost { background: transparent; color: var(--moss); }
+    .btn--ghost:hover { background: var(--moss); color: var(--paper); }
+
+    /* WhatsApp green */
+    .btn--whatsapp { background: #1E7A4C; border-color: #1E7A4C; }
+    .btn--whatsapp:hover { background: #17603B; border-color: #17603B; }
+
+    /* ==========================================================
+       4. HEADER AND NAVIGATION
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .site-header.is-scrolled { border-color: var(--line); }   /* divider appears once the page scrolls */
+
+    .header-inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.2;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav { display: flex; align-items: center; gap: 2rem; }
+    .nav a { color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+    .nav a:hover { color: var(--moss); }
+    .nav .btn { color: var(--paper); padding: 0.6rem 1.1rem; }
+    .nav .btn:hover { color: var(--paper); }
+
+    /* Hamburger button, hidden on large screens */
+    .nav-toggle {
+      display: none;
+      padding: 0.5rem;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 5px 0;
+      background: currentColor;
+    }
+
+    /* ==========================================================
+       5. HERO (top of page)
+       ========================================================== */
+    .hero { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .rule {                          /* short gold line above the headline */
+      width: 64px;
+      height: 3px;
+      margin-bottom: 1.5rem;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+      margin-bottom: 0.5em;
+    }
+
+    .hero__lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; }
+
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+    .hero__panel {
+      padding: 2.25rem;
+      border-radius: var(--radius);
+      background: var(--mist);
+    }
+    .hero__panel h2 { font-size: 1.6rem; }
+    .hero__panel p { color: var(--muted); margin: 0; }
+
+    /* Contact list inside the hero panel */
+    .contact-list { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+    .contact-list li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+    .contact-list span { display: block; font-size: 0.85rem; color: var(--muted); }
+    .contact-list a { font-size: 1.2rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .contact-list a:hover { color: var(--moss); }
+
+    /* ==========================================================
+       6. ABOUT
+       ========================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+    }
+    .about-grid p { font-size: 1.1rem; }
+
+    /* Safety note shown in the about section */
+    .notice {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: #FFF6E5;
+      border-left: 4px solid var(--gold);
+      font-size: 0.95rem;
+    }
+    .notice p { margin: 0; }
+
+    /* ==========================================================
+       7. TREATMENTS
+       A simple list with dividing lines, not a grid of identical cards.
+       ========================================================== */
+    .treatments {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .treatment {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .treatment h3 { font-size: 1.5rem; margin: 0; }
+    .treatment p { margin: 0; color: var(--muted); }
+
+    .treatments-note { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+
+    /* ==========================================================
+       8. HOW A SESSION WORKS
+       The steps come in a real order, so numbering is appropriate here.
+       ========================================================== */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .step {
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--moss);
+    }
+    .step__num {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--gold-text);
+    }
+    .step h3 { font-size: 1.35rem; }
+    .step p { margin: 0; color: var(--muted); }
+
+    /* ==========================================================
+       9. BOOKING FORM
+       ========================================================== */
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 3rem;
+    }
+    .booking__intro p { color: var(--muted); }
+
+    .form { display: grid; gap: 1.1rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+
+    .field { display: grid; gap: 0.35rem; }
+    .field--full { grid-column: 1 / -1; }   /* spans both columns */
+    .field label { font-size: 0.95rem; font-weight: 600; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid #B3C5BD;
+      border-radius: var(--radius);
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--moss);
+      box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.2);
+    }
+
+    /* Red border on fields that failed validation */
+    .field [aria-invalid="true"] { border-color: #A23B2A; }
+
+    .error {
+      min-height: 1.2em;
+      font-size: 0.875rem;
+      color: #A23B2A;
+    }
+
+    .form-note { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .form-status { min-height: 1.5em; margin: 0; color: var(--moss); font-size: 0.95rem; }
+
+    /* ==========================================================
+       10. FAQ (native <details> accordion, works without JavaScript)
+       ========================================================== */
+    .faq { max-width: 760px; }
+
+    .faq details {
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+
+    .faq summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      list-style: none;             /* hides the default arrow in some browsers */
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::after {           /* plus sign that turns into a minus when open */
+      content: "+";
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--moss);
+    }
+    .faq details[open] summary::after { content: "\2212"; }
+
+    .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
+
+    /* ==========================================================
+       11. FOOTER
+       ========================================================== */
+    .site-footer {
+      padding: 3rem 0 2rem;
+      background: var(--ink);
+      color: #D6E3DD;
+      font-size: 0.95rem;
+    }
+    .site-footer a { color: #fff; }
+    .site-footer p { margin: 0 0 0.4rem; }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-base {
+      margin: 2rem 0 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid #3A4D46;
+      font-size: 0.875rem;
+      color: #AFC2BA;
+    }
+
+    /* Bottom bar with Call and WhatsApp buttons, shown only on phones */
+    .mobile-bar { display: none; }
+
+    /* ==========================================================
+       12. RESPONSIVE LAYOUT (tablets and phones)
+       ========================================================== */
+    @media (max-width: 860px) {
+      .nav-toggle { display: block; }
+
+      /* Navigation becomes a dropdown panel under the header */
+      .nav {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 0.9rem 1.25rem; border-top: 1px solid var(--line); }
+      .nav .btn {
+        margin: 0.75rem 1.25rem 1rem;
+        padding: 0.85rem 1.5rem;
+        border: 2px solid var(--moss);
+      }
+
+      .hero__grid,
+      .about-grid,
+      .booking { grid-template-columns: 1fr; }
+
+      .steps { grid-template-columns: 1fr; }
+
+      .treatment { grid-template-columns: 1fr; gap: 0.5rem; }
+
+      /* Fixed bar at the bottom of the screen */
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+      }
+      .mobile-bar a {
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        color: var(--paper);
+        text-decoration: none;
+      }
+      .mobile-bar a:hover { color: var(--paper); }
+      .mobile-bar .call { background: var(--moss); }
+      .mobile-bar .wa { background: #1E7A4C; }
+
+      /* Stops the fixed bar covering the footer text */
+      body { padding-bottom: 56px; }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================
+       13. ACCESSIBILITY: reduced motion
+       Turns off animation for people who have asked for less motion.
+       ========================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- Skip link for keyboard and screen reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ==========================================================
+       HEADER: brand name, menu links and mobile menu button
+       ========================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Codinator Guru Thenuwara Master</a>
+
+      <!-- Hamburger button, only visible on small screens -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#treatments">Treatments</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">Questions</a>
+        <a class="btn" href="#book">Book a session</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==========================================================
+         HERO: main headline, short intro and contact details
+         ========================================================== -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="rule" aria-hidden="true"></div>
+          <h1>Gentle healing for body, mind and spirit</h1>
+          <p class="hero__lead">
+            Personal healing sessions with Codinator Guru Thenuwara Master.
+            Each session is shaped around you, your story and what you need right now.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#book">Book a session</a>
+            <a class="btn btn--ghost" href="#treatments">View treatments</a>
+          </div>
+        </div>
+
+        <aside class="hero__panel" aria-labelledby="contact-title">
+          <h2 id="contact-title">Talk to us today</h2>
+          <p>Call or send a WhatsApp message to ask questions or arrange a time.</p>
+          <ul class="contact-list">
+            <li>
+              <span>Phone</span>
+              <a href="tel:+94766828964">+94 76 682 8964</a>
+            </li>
+            <li>
+              <span>WhatsApp</span>
+              <a href="https://wa.me/94772899017" target="_blank" rel="noopener">+94 77 289 9017</a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ABOUT: who the healer is and how sessions are approached
+         ========================================================== -->
+    <section class="section section--alt" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>About the healer</h2>
+        </div>
+        <div>
+          <p>
+            Codinator Guru Thenuwara Master offers gentle, time-tested healing practices
+            to help you feel lighter, more balanced and more at ease in daily life.
+          </p>
+          <p>
+            Everyone arrives with a different story. Each session begins with a short
+            conversation, so the work fits your needs, your pace and your comfort.
+          </p>
+
+          <!-- Safety note: healing supports wellbeing but does not replace medical care -->
+          <div class="notice">
+            <p>
+              Sessions support relaxation and wellbeing. They do not replace diagnosis
+              or treatment from a doctor. If you are unwell, please see a medical professional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         TREATMENTS: list of services offered
+         ========================================================== -->
+    <section class="section" id="treatments">
+      <div class="container">
+        <div class="section__head">
+          <h2>Healing treatments</h2>
+          <p>Choose the session that suits you. Not sure which one? Call or message us and we will advise you.</p>
+        </div>
+
+        <ul class="treatments">
+          <li class="treatment">
+            <h3>Energy balancing</h3>
+            <p>A calming session that works with your body's energy to ease tension and restore a sense of inner balance.</p>
+          </li>
+          <li class="treatment">
+            <h3>Stress and sleep support</h3>
+            <p>A restful session that helps calm the mind, ease worry and prepare you for deeper, more peaceful sleep.</p>
+          </li>
+          <li class="treatment">
+            <h3>Herbal wellness consultation</h3>
+            <p>A one-to-one talk about your daily routine, followed by simple herbal and lifestyle suggestions.</p>
+          </li>
+          <li class="treatment">
+            <h3>Breathwork and meditation</h3>
+            <p>Guided breathing and meditation to help you feel grounded, focused and present.</p>
+          </li>
+        </ul>
+
+        <p class="treatments-note">All sessions are by appointment. Fees are shared when you call or message us.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         HOW IT WORKS: three steps in order
+         ========================================================== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head">
+          <h2>How a session works</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Get in touch</h3>
+            <p>Call or send a WhatsApp message. Tell us a little about how you are feeling.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Plan together</h3>
+            <p>We agree on a session that fits your needs, your schedule and your budget.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Heal and rest</h3>
+            <p>Relax in a calm, private space. Afterwards, you receive simple guidance for the days ahead.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         BOOKING: form that opens WhatsApp with the details filled in
+         ========================================================== -->
+    <section class="section section--alt" id="book">
+      <div class="container booking">
+        <div class="booking__intro">
+          <h2>Book a session</h2>
+          <p>
+            Fill in the form and WhatsApp will open with your details ready to send.
+            You can also call us directly.
+          </p>
+          <p><a href="tel:+94766828964">Call +94 76 682 8964</a></p>
+        </div>
+
+        <!-- novalidate turns off the browser's own checks so our script can show the messages -->
+        <form class="form" id="booking-form" novalidate>
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+              <span class="error" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error" />
+              <span class="error" id="phone-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="treatment">Treatment</label>
+              <select id="treatment" name="treatment" required aria-describedby="treatment-error">
+                <option value="" disabled selected>Choose a treatment</option>
+                <option>Energy balancing</option>
+                <option>Stress and sleep support</option>
+                <option>Herbal wellness consultation</option>
+                <option>Breathwork and meditation</option>
+                <option>Not sure yet</option>
+              </select>
+              <span class="error" id="treatment-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" />
+            </div>
+
+            <div class="field field--full">
+              <label for="message">Anything you would like us to know</label>
+              <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+
+          </div>
+
+          <button class="btn btn--whatsapp" type="submit">Send booking on WhatsApp</button>
+          <p class="form-status" id="form-status" role="status"></p>
+          <p class="form-note">Your details are only used to arrange your session.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         FAQ: common questions in a simple accordion
+         ========================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head">
+          <h2>Questions</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do I need to prepare anything?</summary>
+            <p>Wear comfortable clothes and arrive a few minutes early. Drink water before and after your session. Tell us about any medical conditions when you book.</p>
+          </details>
+          <details>
+            <summary>Can a family member come with me?</summary>
+            <p>Yes. Please mention it when you book so we can prepare the space.</p>
+          </details>
+          <details>
+            <summary>Will healing replace my doctor?</summary>
+            <p>No. Sessions support relaxation and wellbeing. Keep seeing your doctor for any medical condition, and do not stop prescribed medicine without speaking to them first.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>We will confirm fees and payment options when you call or message us.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================
+       FOOTER: contact details and copyright
+       ========================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p><strong>Codinator Guru Thenuwara Master</strong></p>
+          <p>Healing treatments by appointment.</p>
+        </div>
+        <div>
+          <p>Phone: <a href="tel:+94766828964">+94 76 682 8964</a></p>
+          <p>WhatsApp: <a href="https://wa.me/94772899017" target="_blank" rel="noopener">+94 77 289 9017</a></p>
+        </div>
+      </div>
+      <p class="footer-base">&copy; <span id="year"></span> Codinator Guru Thenuwara Master. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Quick contact bar, only shown on phones -->
+  <nav class="mobile-bar" aria-label="Quick contact">
+    <a class="call" href="tel:+94766828964">Call</a>
+    <a class="wa" href="https://wa.me/94772899017" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+
+  <script>
+    /* ==========================================================
+       JAVASCRIPT
+       ========================================================== */
+
+    /* ---------- 1. Put the current year in the footer ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- 2. Show a divider under the header once the page scrolls ---------- */
+    const header = document.querySelector('.site-header');
+
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    /* ---------- 3. Mobile menu open and close ---------- */
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+
+    // One place that sets the menu state, so the button text and ARIA stay in step
+    function setMenu(open) {
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    navToggle.addEventListener('click', () => {
+      setMenu(!nav.classList.contains('is-open'));
+    });
+
+    // Close the menu when a link inside it is tapped
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    // Close the menu with the Escape key and return focus to the button
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+
+    /* ---------- 4. Booking form ---------- */
+    const form = document.getElementById('booking-form');
+    const dateInput = document.getElementById('date');
+    const formStatus = document.getElementById('form-status');
+
+    // WhatsApp number without the plus sign (required by wa.me links)
+    const WHATSAPP_NUMBER = '94772899017';
+
+    // Stop people choosing a date in the past
+    const today = new Date();
+    dateInput.min = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    // Each rule returns an empty string when the value is fine, or a message when it is not
+    const rules = {
+      name: value => value.trim().length >= 2 ? '' : 'Please enter your full name.',
+      phone: value => {
+        const digits = value.replace(/\D/g, '');   // keep only the numbers
+        return digits.length >= 9 && digits.length <= 12 ? '' : 'Please enter a valid phone number.';
+      },
+      treatment: value => value ? '' : 'Please choose a treatment.'
+    };
+
+    // Checks one field, shows or clears its message, and returns true when it is valid
+    function checkField(id) {
+      const input = document.getElementById(id);
+      const errorEl = document.getElementById(id + '-error');
+      const message = rules[id](input.value);
+
+      errorEl.textContent = message;
+      input.setAttribute('aria-invalid', String(message !== ''));
+      return message === '';
+    }
+
+    // Once a field has an error, re-check it as the person types or chooses
+    Object.keys(rules).forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (document.getElementById(id).getAttribute('aria-invalid') === 'true') {
+          checkField(id);
+        }
+      });
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      formStatus.textContent = '';
+
+      // Check every required field
+      const fieldIds = Object.keys(rules);
+      const results = fieldIds.map(id => checkField(id));
+
+      // If something is wrong, move the cursor to the first problem field
+      if (results.includes(false)) {
+        document.getElementById(fieldIds[results.indexOf(false)]).focus();
+        return;
+      }
+
+      // Collect the values from the form
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const treatment = document.getElementById('treatment').value;
+      const date = dateInput.value;
+      const message = document.getElementById('message').value.trim();
+
+      // Build the message that will appear in WhatsApp
+      let text = 'Hello, I would like to book a healing session.\n\n' +
+                 'Name: ' + name + '\n' +
+                 'Phone: ' + phone + '\n' +
+                 'Treatment: ' + treatment;
+      if (date) text += '\nPreferred date: ' + date;
+      if (message) text += '\nMessage: ' + message;
+
+      // Open WhatsApp in a new tab with the message ready to send
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener');
+
+      formStatus.textContent = 'WhatsApp is opening with your booking details. ' +
+                               'If nothing opens, message us on +94 77 289 9017.';
+    });
+  </script>
+</body>
+</html>
